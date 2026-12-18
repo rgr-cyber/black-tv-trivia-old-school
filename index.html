@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover"/>
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+<meta name="theme-color" content="#C94A22"/>
+<title>Black TV Trivia: Old School (1970s - 2000s)</title>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>"/>
+<style>
+:root{--bg:#FFFDF7;--card:#FFFFFF;--text:#1E293B;--muted:#64748B;--pri:#C94A22;--pri-d:#A83A18;--pri-s:#FDF0EC;--teal:#0D9488;--teal-s:#E6F7F5;--gold:#D97706;--gold-s:#FEF3C7;--ok:#16A34A;--ok-bg:#DCFCE7;--bad:#DC2626;--bad-bg:#FEE2E2;--bdr:#E2E8F0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;font-size:16px;overflow-x:hidden}
+header{position:sticky;top:0;z-index:25;background:#FFF;border-bottom:2px solid var(--bdr);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.brand-wrap{display:flex;flex-direction:column;gap:3px}
+.brand-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.app-title{font-size:1.25rem;font-weight:900;color:var(--pri);letter-spacing:-.3px}
+.edition-pill{background:var(--teal-s);color:var(--teal);font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:12px;border:1px solid #99F6E4}
+.sub-tag{font-size:.72rem;color:var(--muted);font-weight:600}
+.btn-gear{background:var(--bg);border:1.5px solid var(--bdr);width:38px;height:38px;border-radius:12px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+main{flex:1;width:100%;max-width:460px;margin:0 auto;padding:16px 16px 92px}
+.screen{display:none;flex-direction:column;gap:16px;animation:fadeUp .2s ease}
+.screen.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--card);border:1.5px solid var(--bdr);border-radius:18px;padding:18px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.hero-banner{background:linear-gradient(135deg,#0D9488,#0284C7);color:#FFF;border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(13,148,136,.18)}
+.hero-banner h2{font-size:1.25rem;font-weight:900;margin-bottom:4px}
+.hero-banner p{font-size:.88rem;opacity:.95;line-height:1.4}
+.sec-lbl{font-size:.8rem;font-weight:900;color:var(--teal);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:10px}
+.era-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.era-btn,.lvl-btn{background:#FFF;border:2px solid var(--bdr);border-radius:14px;padding:15px 10px;text-align:center;cursor:pointer;transition:.15s;color:var(--text)}
+.era-btn:active,.lvl-btn:active{transform:scale(.98)}
+.era-btn strong,.lvl-btn strong{display:block;font-size:1.04rem;font-weight:800}
+.era-btn span,.lvl-btn span{font-size:.76rem;color:var(--muted);font-weight:600}
+.era-btn.full{grid-column:span 2;background:var(--teal-s);border-color:#99F6E4}
+.era-btn.selected{background:var(--pri-s);border-color:var(--pri);color:var(--pri-d)}
+.era-btn.selected span{color:var(--pri-d)}
+.lvl-btn.selected{background:var(--gold-s);border-color:var(--gold);color:#92400E}
+.lvl-btn.selected span{color:#92400E}
+.step-bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn-back{background:#FFF;border:1.5px solid var(--bdr);border-radius:12px;padding:8px 14px;font-size:.85rem;font-weight:800;color:var(--text);cursor:pointer}
+.chosen-pill{background:var(--teal-s);color:var(--teal);border:1px solid #99F6E4;padding:6px 12px;border-radius:12px;font-size:.82rem;font-weight:800}
+.btn-main{width:100%;background:var(--pri);color:#FFF;border:none;border-radius:16px;padding:16px;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(201,74,34,.25);letter-spacing:.3px}
+.btn-main:active{transform:scale(.98);background:var(--pri-d)}
+.quiz-top{background:#FFF;border:1.5px solid var(--bdr);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;position:sticky;top:68px;z-index:20}
+.quiz-row{display:flex;justify-content:space-between;align-items:center}
+.timer-pill{background:var(--gold-s);color:#92400E;border:2px solid var(--gold);padding:5px 13px;border-radius:20px;font-weight:900;font-size:1.05rem}
+.timer-pill.flash{background:var(--bad);color:#FFF;border-color:var(--bad);transform:scale(1.06)}
+.q-meta{text-align:center;font-size:.82rem;font-weight:800;color:var(--muted);line-height:1.3}
+.btn-quit{background:none;border:none;color:var(--muted);font-weight:800;font-size:.82rem;text-decoration:underline;cursor:pointer}
+.prog-track{width:100%;height:7px;background:#F1F5F9;border-radius:8px;overflow:hidden}
+.prog-fill{height:100%;width:10%;background:linear-gradient(90deg,var(--teal),var(--pri));transition:width .25s ease}
+.q-badge{display:inline-block;background:var(--teal-s);color:var(--teal);font-size:.75rem;font-weight:800;padding:4px 10px;border-radius:10px;margin-bottom:10px;text-transform:uppercase}
+.q-text{font-size:1.18rem;font-weight:800;line-height:1.42;margin-bottom:16px}
+.opts-list{display:flex;flex-direction:column;gap:10px}
+.opt-btn{display:flex;align-items:center;gap:12px;width:100%;background:#FFF;border:2px solid var(--bdr);border-radius:14px;padding:13px 14px;text-align:left;font-size:.98rem;font-weight:600;color:var(--text);cursor:pointer;transition:.12s}
+.opt-ltr{min-width:28px;height:28px;border-radius:8px;background:var(--bg);border:1.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:900;color:var(--muted)}
+.opt-btn.correct-glow{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:800}
+.opt-btn.correct-glow .opt-ltr{background:var(--ok);color:#FFF;border-color:var(--ok)}
+.opt-btn.wrong-glow{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt-btn.wrong-glow .opt-ltr{background:var(--bad);color:#FFF;border-color:var(--bad)}
+.res-banner{display:none;margin-top:14px;padding:10px 14px;border-radius:12px;font-weight:800;text-align:center;font-size:.96rem}
+.res-banner.ok{background:var(--ok-bg);color:var(--ok)}
+.res-banner.bad{background:var(--bad-bg);color:var(--bad)}
+.res-banner.time{background:var(--gold-s);color:#92400E}
+.reveal-box{display:none;margin-top:14px;background:#F8FAFC;border-left:5px solid var(--teal);border-radius:12px;padding:14px}
+.show-pill{display:inline-block;background:var(--pri-s);color:var(--pri-d);font-weight:800;font-size:.85rem;padding:4px 10px;border-radius:8px;margin-bottom:8px}
+.reveal-line{font-size:.9rem;line-height:1.45;color:var(--text);margin-bottom:6px}
+.reveal-acts{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1.5px solid var(--bdr)}
+.btn-save{background:#FFF;border:1.5px solid var(--gold);color:#92400E;padding:9px 14px;border-radius:10px;font-weight:800;font-size:.86rem;cursor:pointer}
+.btn-next{background:var(--pri);color:#FFF;border:none;padding:11px 18px;border-radius:12px;font-weight:800;font-size:.92rem;cursor:pointer}
+.q-ref-id{margin-top:10px;text-align:right;font-size:10px;color:#CBD5E1;letter-spacing:.5px;user-select:none}
+.pb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pb-tile{background:var(--bg);border:2px solid var(--gold);border-radius:14px;padding:12px;text-align:center}
+.pb-tile label{display:block;font-size:.75rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+.pb-tile strong{font-size:1.25rem;font-weight:900;color:var(--pri)}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.f-btn{background:#F1F5F9;border:none;padding:6px 12px;border-radius:16px;font-size:.78rem;font-weight:800;color:var(--muted);cursor:pointer}
+.f-btn.active{background:var(--teal);color:#FFF}
+.hist-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.hist-list li{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:.86rem;font-weight:700}
+.saved-card{background:#FFF;border:1.5px solid var(--bdr);border-radius:14px;padding:14px}
+.saved-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.saved-acts{display:flex;gap:10px}
+.btn-sm{background:none;border:none;font-size:.8rem;font-weight:800;cursor:pointer}
+.art-card{background:#FFF;border:1.5px solid var(--bdr);border-radius:16px;padding:14px}
+.art-thumb{width:100%;height:190px;object-fit:cover;border-radius:12px;background:linear-gradient(135deg,#E6F7F5,#FDF0EC);margin-bottom:10px;display:flex;align-items:center;justify-content:center}
+.art-card h4{font-size:1rem;font-weight:800;margin-bottom:4px}
+.art-card p{font-size:.85rem;color:var(--muted);margin-bottom:10px;line-height:1.4}
+.btn-etsy{display:inline-block;background:var(--teal);color:#FFF;text-decoration:none;padding:9px 16px;border-radius:18px;font-size:.84rem;font-weight:800}
+.btn-shop{display:block;text-align:center;background:var(--pri);color:#FFF;text-decoration:none;padding:15px;border-radius:16px;font-weight:900;font-size:.95rem}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#FFF;border-top:2px solid var(--bdr);height:66px;display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:.7rem;font-weight:800;cursor:pointer;width:20%;padding:6px 0}
+.nav-btn span:first-child{font-size:1.25rem}
+.nav-btn.active{color:var(--pri)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
+.modal-bg.active{display:flex}
+.modal-box{background:#FFF;width:100%;max-width:420px;border-radius:20px;padding:22px;max-height:85vh;overflow-y:auto}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#1E293B;color:#FFF;padding:10px 18px;border-radius:20px;font-size:.86rem;font-weight:700;z-index:90;display:none;text-align:center;max-width:90%}
+.fx-drop{position:fixed;top:-30px;z-index:99;pointer-events:none;animation:fallDown var(--d,3s) linear forwards}
+@keyframes fallDown{to{transform:translateY(108vh) rotate(360deg);opacity:.9}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand-wrap">
+    <div class="brand-row">
+      <span class="app-title">📺 Black TV Trivia</span>
+      <span class="edition-pill">Old School (1970s – 2000s)</span>
+    </div>
+    <span class="sub-tag">Online &amp; Offline • 10 Questions • 15s Clock</span>
+  </div>
+  <button class="btn-gear" onclick="toggleSettings(true)" aria-label="Settings">⚙️</button>
+</header>
+
+<main>
+  <!-- SCREEN 1A: PICK YOUR DECADE -->
+  <div id="homeScreen" class="screen active">
+    <!-- TESTER BANNER PLACEHOLDER: Paste feedback banner here when ready for testing -->
+    <div class="hero-banner">
+      <h2>Lights, Camera, Trivia!</h2>
+      <p>Test your knowledge of iconic Black American TV from the 1970s through the 2000s.</p>
+    </div>
+    <div class="card">
+      <label class="sec-lbl">Step 1 • Pick Your Decade</label>
+      <div class="era-grid">
+        <button class="era-btn" onclick="pickEra('1970s',this)"><strong>1970s</strong><span>Soul &amp; Pioneers</span></button>
+        <button class="era-btn" onclick="pickEra('1980s',this)"><strong>1980s</strong><span>Family Classics</span></button>
+        <button class="era-btn" onclick="pickEra('1990s',this)"><strong>1990s</strong><span>Golden Era</span></button>
+        <button class="era-btn" onclick="pickEra('2000s',this)"><strong>2000s</strong><span>Modern Icons</span></button>
+        <button class="era-btn full" onclick="pickEra('all',this)"><strong>✨ All Eras Mix (1970s – 2000s)</strong><span>Shuffled across every decade</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1B: PICK YOUR LEVEL & START -->
+  <div id="levelScreen" class="screen">
+    <div class="step-bar">
+      <button class="btn-back" onclick="goScreen('homeScreen')">← Change Decade</button>
+      <span id="chosenEraBadge" class="chosen-pill">📺 1970s</span>
+    </div>
+    <div class="card">
+      <label class="sec-lbl">Step 2 • Pick Your Level</label>
+      <div class="era-grid">
+        <button class="lvl-btn selected" onclick="setDiff('easy',this)"><strong>Easy</strong><span>10 pts / question</span></button>
+        <button class="lvl-btn" onclick="setDiff('medium',this)"><strong>Medium</strong><span>20 pts / question</span></button>
+        <button class="lvl-btn" onclick="setDiff('hard',this)"><strong>Hard</strong><span>30 pts / question</span></button>
+        <button class="lvl-btn" onclick="setDiff('random',this)"><strong>Random Mix</strong><span>10–30 pts (varies)</span></button>
+      </div>
+    </div>
+    <button class="btn-main" onclick="startGame()">START QUIZ (10 QUESTIONS) ➔</button>
+  </div>
+
+  <!-- SCREEN 2: GAMEPLAY -->
+  <div id="gameScreen" class="screen">
+    <div class="quiz-top">
+      <div class="quiz-row">
+        <div id="timerDisplay" class="timer-pill">15s</div>
+        <div class="q-meta"><span id="qCounter">Q 1 / 10</span><br/><span id="scoreDisplay">Score: 0 / 100</span></div>
+        <button class="btn-quit" onclick="quitGame()">Quit</button>
+      </div>
+      <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+    </div>
+    <div class="card">
+      <span id="qBadge" class="q-badge">1970s • EASY • 10 PTS</span>
+      <div id="qText" class="q-text">Loading...</div>
+      <div id="optsBox" class="opts-list"></div>
+      <div id="resBanner" class="res-banner"></div>
+      <div id="revealBox" class="reveal-box">
+        <span id="showBadge" class="show-pill">📺 Show</span>
+        <div class="reveal-line"><strong>Plot:</strong> <span id="plotText"></span></div>
+        <div class="reveal-line"><strong>Fun Fact:</strong> <span id="factText"></span></div>
+        <div class="reveal-acts">
+          <button id="starBtn" class="btn-save" onclick="saveCurrentQ()">⭐ Save</button>
+          <button id="nextBtn" class="btn-next" onclick="nextQ()">Next ➔</button>
+        </div>
+      </div>
+      <div id="qRefId" class="q-ref-id"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: GAME OVER -->
+  <div id="gameOverScreen" class="screen">
+    <div class="card" style="text-align:center">
+      <h2 style="color:var(--pri);font-size:1.55rem;margin-bottom:6px">That’s a Wrap! 🎬</h2>
+      <p style="font-size:1.1rem;margin-bottom:14px">Final Score: <strong id="finalScore" style="color:var(--teal)">0 / 100</strong></p>
+      <div id="endMsg" style="background:var(--pri-s);padding:14px;border-radius:14px;font-weight:700;color:var(--pri-d);margin-bottom:14px"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+        <button id="saveRoundBtn" class="btn-save" style="padding:12px" onclick="saveRound()">⭐ Save Round</button>
+        <button class="btn-save" style="padding:12px;border-color:var(--teal);color:var(--teal)" onclick="shareRound()">📤 Share</button>
+      </div>
+      <button class="btn-save" style="width:100%;padding:12px;border-color:var(--bdr);color:var(--text);margin-bottom:10px" onclick="goScreen('bestScoreScreen')">🏆 View Score Dashboard</button>
+      <button class="btn-save" style="width:100%;padding:12px;border-color:var(--teal);color:var(--teal)" onclick="goScreen('homeScreen')">🔄 Change Decade / Level</button>
+    </div>
+    <button class="btn-main" onclick="startGame()">PLAY AGAIN ➔</button>
+  </div>
+
+  <!-- SCREEN 4: SCORES -->
+  <div id="bestScoreScreen" class="screen">
+    <div class="hero-banner" style="background:linear-gradient(135deg,#0D9488,#0284C7)">
+      <h2>🏆 Score Dashboard</h2>
+      <p>Your all-time high scores &amp; recent top rounds</p>
+    </div>
+    <div class="card">
+      <label class="sec-lbl">All-Time Personal Bests</label>
+      <div class="pb-grid">
+        <div class="pb-tile"><label>Easy (Max 100)</label><strong id="pbEasy">---</strong></div>
+        <div class="pb-tile"><label>Medium (Max 200)</label><strong id="pbMedium">---</strong></div>
+        <div class="pb-tile"><label>Hard (Max 300)</label><strong id="pbHard">---</strong></div>
+        <div class="pb-tile"><label>Random (Varies)</label><strong id="pbRandom">---</strong></div>
+      </div>
+    </div>
+    <div class="card">
+      <label class="sec-lbl">Recent Top Scores</label>
+      <div class="filter-row">
+        <button class="f-btn active" onclick="renderScores('all',this)">All</button>
+        <button class="f-btn" onclick="renderScores('easy',this)">Easy</button>
+        <button class="f-btn" onclick="renderScores('medium',this)">Medium</button>
+        <button class="f-btn" onclick="renderScores('hard',this)">Hard</button>
+        <button class="f-btn" onclick="renderScores('random',this)">Random</button>
+      </div>
+      <ul id="histList" class="hist-list"></ul>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: SAVED -->
+  <div id="savedScreen" class="screen">
+    <div class="hero-banner" style="background:linear-gradient(135deg,#0D9488,#0F766E)">
+      <h2>⭐ Saved Collection</h2>
+      <p>Your bookmarked trivia moments &amp; favorite rounds</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="sec-lbl" style="margin:0">Saved on This Device</span>
+      <button onclick="clearSaved()" style="background:none;border:none;color:var(--muted);font-size:.8rem;font-weight:700;text-decoration:underline;cursor:pointer">Clear All</button>
+    </div>
+    <div id="savedList" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+
+  <!-- SCREEN 6: WALL ART PRINTS -->
+  <div id="wallArtScreen" class="screen">
+    <div class="hero-banner" style="background:linear-gradient(135deg,#0D9488,#0284C7)">
+      <h2>🖼️ Scenic &amp; Travel Wall Prints</h2>
+      <p>Curated printable photography from our creator’s Etsy shop</p>
+    </div>
+    <div id="artGallery" style="display:flex;flex-direction:column;gap:14px"></div>
+    <a href="https://www.etsy.com/shop/InspiredFaithPrints" target="_blank" rel="noopener noreferrer" class="btn-shop" onclick="checkNet(event)">🛍️ Browse Full Etsy Print Shop ↗</a>
+  </div>
+</main>
+
+<!-- CELEBRATION MODAL -->
+<div id="celebModal" class="modal-bg" onclick="closeCeleb()">
+  <div class="modal-box" style="text-align:center;border:3px solid var(--gold)" onclick="event.stopPropagation()">
+    <div style="font-size:3rem;margin-bottom:8px">🎈🏆🎉</div>
+    <h3 style="color:var(--pri);font-size:1.4rem;margin-bottom:8px">New Personal Best!</h3>
+    <p id="celebTxt" style="color:var(--text);font-size:.96rem;line-height:1.45;margin-bottom:18px"></p>
+    <button class="btn-main" onclick="closeCeleb()">Keep Going ➔</button>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div id="setModal" class="modal-bg" onclick="if(event.target.id==='setModal')toggleSettings(false)">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1.5px solid var(--bdr);padding-bottom:10px">
+      <strong style="font-size:1.2rem;color:var(--pri)">Settings &amp; Info</strong>
+      <button onclick="toggleSettings(false)" style="background:none;border:none;font-size:1.3rem;cursor:pointer">✕</button>
+    </div>
+    <p style="font-size:.88rem;line-height:1.5;color:var(--text);margin-bottom:12px"><strong>Black TV Trivia: Old School (1970s - 2000s)</strong> celebrates iconic Black American television across four unforgettable decades—built to work smoothly online or offline.</p>
+    <p style="font-size:.84rem;line-height:1.45;color:var(--muted);background:var(--bg);padding:12px;border-radius:12px;margin-bottom:14px"><strong>How to Play:</strong> Pick a decade (or All Eras Mix), then choose a difficulty level. Answer 10 questions at 15 seconds each. Review each show’s plot line and fun fact after you answer!</p>
+    <button onclick="resetAllData()" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--bad);background:var(--bad-bg);color:var(--bad);font-weight:800;cursor:pointer;margin-bottom:14px">🗑️ Reset Scores &amp; Saved Items</button>
+    <p style="font-size:.76rem;color:var(--muted);line-height:1.4"><strong>Disclosure:</strong> Links in the Prints tab go to an Etsy shop operated by the app creator. © 2026 Black TV Trivia.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<nav id="bottomNav" class="bottom-nav">
+  <button id="navPlay" class="nav-btn active" onclick="goScreen('homeScreen')"><span>📺</span><span>Play</span></button>
+  <button id="navBest" class="nav-btn" onclick="goScreen('bestScoreScreen')"><span>🏆</span><span>Scores</span></button>
+  <button id="navSaved" class="nav-btn" onclick="goScreen('savedScreen')"><span>⭐</span><span>Saved</span></button>
+  <button id="navArt" class="nav-btn" onclick="goScreen('wallArtScreen')"><span>🖼️</span><span>Prints</span></button>
+  <button id="navShare" class="nav-btn" onclick="shareApp()"><span>📤</span><span>Share</span></button>
+</nav>
+
+<script src="q1970s.js"></script>
+<script src="q1980s.js"></script>
+<script src="q1990s.js"></script>
+<script src="q2000s.js"></script>
+<script>
+if('serviceWorker'in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});let ref=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!ref){ref=true;location.reload();}});});}
+
+const ETSY_PRINTS=[
+  {img:'art1.jpg',t:'Foggy Misty River Reverie',d:'Serene atmospheric river landscape printable photography art.',u:'https://www.etsy.com/listing/1772544892/printable-foggy-misty-river-reverie-a'},
+  {img:'art2.jpg',t:'Printable Photograph Art',d:'Classic fine-art photography print ready to frame for home or office.',u:'https://www.etsy.com/listing/1779930094/printable-affordable-photograph-art'},
+  {img:'art3.jpg',t:"Arizona's Grand Canyon Gorge",d:'Bold natural canyon landscape capture in rich warm tones.',u:'https://www.etsy.com/listing/1772614114/printable-arizonas-grand-canyon-2-gorge'},
+  {img:'art4.jpg',t:'Italian Photography Print',d:'Timeless European travel photograph ready for instant download.',u:'https://www.etsy.com/listing/1794180961/immediate-printable-photogragh-italian'},
+  {img:'art5.jpg',t:'Stunning Sedona Arizona Red Rocks',d:'Vibrant desert red rock scenery bringing warmth to any wall.',u:'https://www.etsy.com/listing/1780541308/stunning-sedona-arizona-red-rocks'}
+];
+
+const DEC_MAP={'70':'1970s','80':'1980s','90':'1990s','00':'2000s'};
+const LVL_MAP={'E':'easy','M':'medium','H':'hard'};
+let selEra='1970s',selDiff='easy',curQs=[],curIdx=0,score=0,maxScore=100,tLeft=15,tTimer=null,curQ=null,activeSc='homeScreen';
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._tm);t._tm=setTimeout(()=>t.style.display='none',2800);}
+function checkNet(e){if(!navigator.onLine){e.preventDefault();showToast('You are offline. Connect to internet to open Etsy.');}}
+function toggleSettings(v){document.getElementById('setModal').classList.toggle('active',v);}
+function closeCeleb(){document.getElementById('celebModal').classList.remove('active');}
+
+function pickEra(e,el){
+  selEra=e;
+  document.querySelectorAll('.era-btn').forEach(b=>b.classList.remove('selected'));
+  if(el)el.classList.add('selected');
+  document.getElementById('chosenEraBadge').textContent=e==='all'?'✨ All Eras Mix':`📺 ${e}`;
+  goScreen('levelScreen');
+}
+function setDiff(d,el){selDiff=d;document.querySelectorAll('.lvl-btn').forEach(b=>b.classList.remove('selected'));el.classList.add('selected');}
+function shuffle(a){let m=a.length,i,t;while(m){i=Math.floor(Math.random()*m--);t=a[m];a[m]=a[i];a[i]=t;}return a;}
+
+function parseQ(raw){
+  const id=raw[0],era=DEC_MAP[id.slice(0,2)]||'Classic',lvl=LVL_MAP[id.charAt(2)]||'easy';
+  return{id,era,lvl,pts:lvl==='easy'?10:lvl==='medium'?20:30,q:raw[1],opts:raw[2],ans:raw[2][0],show:raw[3],plot:raw[4],fact:raw[5]};
+}
+
+function goScreen(id){
+  clearInterval(tTimer);
+  activeSc=id;
+  document.getElementById('bottomNav').style.display=id==='gameScreen'?'none':'flex';
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map={homeScreen:'navPlay',levelScreen:'navPlay',bestScoreScreen:'navBest',savedScreen:'navSaved',wallArtScreen:'navArt'};
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(map[id])document.getElementById(map[id]).classList.add('active');
+  if(id==='bestScoreScreen')renderDashboard();
+  if(id==='savedScreen')renderSaved();
+  if(id==='wallArtScreen')renderGallery();
+  window.scrollTo(0,0);
+}
+
+function startGame(){
+  const rawBank=window.TVQ||[];
+  if(!rawBank.length){showToast('Question files not loaded yet!');return;}
+  let pool=rawBank.map(parseQ);
+  if(selEra!=='all')pool=pool.filter(q=>q.era===selEra);
+  if(selDiff!=='random')pool=pool.filter(q=>q.lvl===selDiff);
+  if(!pool.length){showToast('No questions found for that choice yet.');return;}
+  pool=shuffle(pool);
+  const picked=[],usedAns=new Set();
+  for(const item of pool){if(!usedAns.has(item.ans)){picked.push(item);usedAns.add(item.ans);}if(picked.length===10)break;}
+  if(picked.length<10){for(const item of pool){if(!picked.includes(item))picked.push(item);if(picked.length===10)break;}}
+  curQs=picked;curIdx=0;score=0;
+  maxScore=curQs.reduce((s,q)=>s+q.pts,0);
+  goScreen('gameScreen');loadQ();
+}
+
+function loadQ(){
+  const q=curQs[curIdx];curQ=q;
+  document.getElementById('qCounter').textContent=`Q ${curIdx+1} / ${curQs.length}`;
+  document.getElementById('scoreDisplay').textContent=`Score: ${score} / ${maxScore}`;
+  document.getElementById('progFill').style.width=`${((curIdx+1)/curQs.length)*100}%`;
+  document.getElementById('qBadge').textContent=`${q.era} • ${q.lvl.toUpperCase()} • ${q.pts} PTS`;
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qRefId').textContent=q.id;
+  document.getElementById('resBanner').style.display='none';
+  document.getElementById('revealBox').style.display='none';
+  document.getElementById('starBtn').textContent='⭐ Save';
+  document.getElementById('nextBtn').textContent=curIdx===curQs.length-1?'See Final Score 🏆':'Next Question ➔';
+  const box=document.getElementById('optsBox');box.innerHTML='';
+  const letters=['A','B','C','D'];
+  shuffle([...q.opts]).forEach((opt,idx)=>{
+    const btn=document.createElement('button');btn.className='opt-btn';
+    const sp=document.createElement('span');sp.className='opt-ltr';sp.textContent=letters[idx];
+    const tx=document.createElement('span');tx.textContent=opt;
+    btn.append(sp,tx);btn.dataset.val=opt;
+    btn.onclick=()=>pickAns(btn,opt,q);box.appendChild(btn);
+  });
+  startClock();
+}
+
+function startClock(){
+  clearInterval(tTimer);tLeft=15;
+  const el=document.getElementById('timerDisplay');el.textContent='15s';el.classList.remove('flash');
+  tTimer=setInterval(()=>{
+    tLeft--;el.textContent=`${tLeft}s`;
+    if(tLeft<=5&&tLeft>0){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),300);}
+    if(tLeft<=0){clearInterval(tTimer);timeOut();}
+  },1000);
+}
+
+function pickAns(btn,val,q){
+  clearInterval(tTimer);
+  const btns=document.querySelectorAll('.opt-btn');btns.forEach(b=>b.disabled=true);
+  const ban=document.getElementById('resBanner');ban.className='res-banner';
+  if(val===q.ans){
+    btn.classList.add('correct-glow');score+=q.pts;
+    document.getElementById('scoreDisplay').textContent=`Score: ${score} / ${maxScore}`;
+    ban.classList.add('ok');ban.textContent=`✓ Correct! (+${q.pts} pts)`;
+    if(curIdx===curQs.length-1&&score===maxScore)dropFX('confetti');
+  }else{
+    btn.classList.add('wrong-glow');
+    btns.forEach(b=>{if(b.dataset.val===q.ans)b.classList.add('correct-glow');});
+    ban.classList.add('bad');ban.textContent='✗ Incorrect';
+  }
+  ban.style.display='block';showReveal(q);
+}
+
+function timeOut(){
+  document.querySelectorAll('.opt-btn').forEach(b=>{b.disabled=true;if(b.dataset.val===curQ.ans)b.classList.add('correct-glow');});
+  const ban=document.getElementById('resBanner');ban.className='res-banner time';ban.textContent="⏰ Time's Up!";ban.style.display='block';
+  showReveal(curQ);
+}
+
+function showReveal(q){
+  document.getElementById('showBadge').textContent=`📺 ${q.show}`;
+  document.getElementById('plotText').textContent=q.plot;
+  document.getElementById('factText').textContent=q.fact;
+  document.getElementById('revealBox').style.display='block';
+}
+
+function nextQ(){curIdx++;if(curIdx<curQs.length)loadQ();else endGame();}
+function quitGame(){clearInterval(tTimer);goScreen('homeScreen');}
+
+function endGame(){
+  clearInterval(tTimer);
+  document.getElementById('finalScore').textContent=`${score} / ${maxScore}`;
+  const r=maxScore?score/maxScore:0;
+  document.getElementById('endMsg').textContent=r>=.9?'TV Legend! You know Old School Black TV inside and out!':r>=.7?'Great run! You definitely ruled the remote back in the day.':r>=.4?'Nice effort! Time for a classic rerun marathon!':'Fun warm-up! Play another round to sharpen your retro TV skills.';
+  const pbs=JSON.parse(localStorage.getItem('btv_pbs')||'{}');
+  if(score>(pbs[selDiff]||0)&&score>0){
+    pbs[selDiff]=score;localStorage.setItem('btv_pbs',JSON.stringify(pbs));
+    dropFX('balloons');
+    document.getElementById('celebTxt').textContent=`You set a new ${selDiff.toUpperCase()} record of ${score} points!`;
+    document.getElementById('celebModal').classList.add('active');
+  }
+  const hist=JSON.parse(localStorage.getItem('btv_hist')||'[]');
+  hist.unshift({era:selEra==='all'?'All Eras':selEra,diff:selDiff,score,max:maxScore,date:new Date().toLocaleDateString()});
+  localStorage.setItem('btv_hist',JSON.stringify(hist.slice(0,25)));
+  document.getElementById('saveRoundBtn').textContent='⭐ Save Round';
+  goScreen('gameOverScreen');
+}
+
+function dropFX(kind){
+  const cols=['#C94A22','#0D9488','#D97706','#16A34A','#0284C7'];
+  const count=kind==='confetti'?45:20;
+  for(let i=0;i<count;i++){
+    const d=document.createElement('div');d.className='fx-drop';
+    d.style.left=(Math.random()*96)+'vw';
+    d.style.setProperty('--d',(Math.random()*1.8+2)+'s');
+    if(kind==='confetti'){d.style.width='9px';d.style.height='12px';d.style.background=cols[i%5];d.style.borderRadius='2px';}
+    else{d.textContent=i%2?'🎈':'🎉';d.style.fontSize='1.7rem';}
+    document.body.appendChild(d);setTimeout(()=>d.remove(),4000);
+  }
+}
+
+function saveCurrentQ(){
+  if(!curQ)return;
+  const saved=JSON.parse(localStorage.getItem('btv_saved')||'[]');
+  if(!saved.some(x=>x.qid===curQ.id)){
+    saved.unshift({uid:Date.now()+Math.random(),qid:curQ.id,tag:`📺 ${curQ.show}`,q:curQ.q,ans:curQ.ans,info:`${curQ.plot} ${curQ.fact}`});
+    localStorage.setItem('btv_saved',JSON.stringify(saved));
+  }
+  document.getElementById('starBtn').textContent='⭐ Saved!';
+}
+
+function saveRound(){
+  const saved=JSON.parse(localStorage.getItem('btv_saved')||'[]');
+  const eraLbl=selEra==='all'?'All Eras':selEra;
+  saved.unshift({uid:Date.now()+Math.random(),qid:'',tag:`🏆 ${eraLbl} • ${selDiff.toUpperCase()}`,q:`Scored ${score} of ${maxScore} points!`,ans:document.getElementById('endMsg').textContent,info:new Date().toLocaleDateString()});
+  localStorage.setItem('btv_saved',JSON.stringify(saved));
+  document.getElementById('saveRoundBtn').textContent='⭐ Saved!';
+}
+
+function renderDashboard(){
+  const pbs=JSON.parse(localStorage.getItem('btv_pbs')||'{}');
+  document.getElementById('pbEasy').textContent=pbs.easy?`${pbs.easy} pts`:'---';
+  document.getElementById('pbMedium').textContent=pbs.medium?`${pbs.medium} pts`:'---';
+  document.getElementById('pbHard').textContent=pbs.hard?`${pbs.hard} pts`:'---';
+  document.getElementById('pbRandom').textContent=pbs.random?`${pbs.random} pts`:'---';
+  renderScores('all',document.querySelector('.f-btn'));
+}
+
+function renderScores(filter,btn){
+  if(btn){document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+  const list=document.getElementById('histList');list.innerHTML='';
+  let hist=JSON.parse(localStorage.getItem('btv_hist')||'[]');
+  if(filter!=='all')hist=hist.filter(h=>h.diff===filter);
+  if(!hist.length){list.innerHTML='<li style="justify-content:center;color:var(--muted)">No games played in this filter yet.</li>';return;}
+  hist.slice(0,10).forEach(h=>{
+    const li=document.createElement('li');
+    const left=document.createElement('span');left.textContent=`${h.era} • ${h.diff.toUpperCase()}`;
+    const right=document.createElement('span');right.style.color='var(--pri)';right.textContent=`${h.score}/${h.max} pts (${h.date})`;
+    li.append(left,right);list.appendChild(li);
+  });
+}
+
+function renderSaved(){
+  const box=document.getElementById('savedList');box.innerHTML='';
+  const saved=JSON.parse(localStorage.getItem('btv_saved')||'[]');
+  if(!saved.length){box.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">No saved items yet. Tap ⭐ Save during any round!</div>';return;}
+  saved.forEach(item=>{
+    const card=document.createElement('div');card.className='saved-card';
+    const head=document.createElement('div');head.className='saved-head';
+    const badge=document.createElement('span');badge.className='show-pill';badge.style.margin='0';badge.textContent=item.tag;
+    const acts=document.createElement('div');acts.className='saved-acts';
+    const sh=document.createElement('button');sh.className='btn-sm';sh.style.color='var(--teal)';sh.textContent='📤 Share';
+    sh.onclick=()=>doShare('Black TV Trivia',`${item.q} Answer: ${item.ans}`,location.href);
+    const rm=document.createElement('button');rm.className='btn-sm';rm.style.color='var(--bad)';rm.textContent='✕ Remove';
+    rm.onclick=()=>{const upd=saved.filter(x=>x.uid!==item.uid);localStorage.setItem('btv_saved',JSON.stringify(upd));renderSaved();};
+    acts.append(sh,rm);head.append(badge,acts);
+    const qEl=document.createElement('div');qEl.style.cssText='font-weight:800;font-size:.94rem;margin-bottom:4px';qEl.textContent=item.q;
+    const aEl=document.createElement('div');aEl.style.cssText='font-weight:800;font-size:.88rem;color:var(--ok);margin-bottom:4px';aEl.textContent=item.ans;
+    const iEl=document.createElement('div');iEl.style.cssText='font-size:.82rem;color:var(--muted);line-height:1.4';iEl.textContent=item.info;
+    card.append(head,qEl,aEl,iEl);box.appendChild(card);
+  });
+}
+
+function clearSaved(){localStorage.removeItem('btv_saved');renderSaved();}
+function resetAllData(){localStorage.removeItem('btv_pbs');localStorage.removeItem('btv_hist');localStorage.removeItem('btv_saved');toggleSettings(false);showToast('All local scores & saved items cleared.');goScreen('homeScreen');}
+
+function renderGallery(){
+  const g=document.getElementById('artGallery');if(g.children.length)return;
+  ETSY_PRINTS.forEach(p=>{
+    const c=document.createElement('div');c.className='art-card';
+    const img=document.createElement('img');img.className='art-thumb';img.alt=p.t;img.src=p.img;
+    img.onerror=()=>{img.onerror=null;img.src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'><rect width='400' height='200' fill='%23E6F7F5'/><text x='50%25' y='48%25' text-anchor='middle' font-size='36'>🖼️</text><text x='50%25' y='68%25' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%230D9488'>Drop "+p.img+" in folder</text></svg>";};
+    const h=document.createElement('h4');h.textContent=p.t;
+    const d=document.createElement('p');d.textContent=p.d;
+    const a=document.createElement('a');a.className='btn-etsy';a.href=p.u;a.target='_blank';a.rel='noopener noreferrer';a.textContent='🖼️ View Print on Etsy ↗';a.onclick=checkNet;
+    c.append(img,h,d,a);g.appendChild(c);
+  });
+}
+
+function shareRound(){doShare('Black TV Trivia',`I just scored ${score}/${maxScore} on Black TV Trivia: Old School (1970s - 2000s)!`,location.href);}
+function shareApp(){
+  let txt='Test your 1970s–2000s knowledge with Black TV Trivia: Old School!';
+  if(activeSc==='wallArtScreen')txt='Check out these printable photography wall art prints from Inspired Faith Prints!';
+  doShare('Black TV Trivia: Old School',txt,location.href);
+}
+function doShare(title,text,url){
+  if(navigator.share){navigator.share({title,text,url}).catch(()=>{});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(`${text} ${url}`).then(()=>showToast('Link copied!')).catch(()=>showToast('Copy link from your browser bar!'));}
+  else showToast('Copy link from your browser bar!');
+}
+</script>
+</body>
+</html>

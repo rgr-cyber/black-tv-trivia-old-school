@@ -1,0 +1,5 @@
+const CACHE_NAME='btv-oldschool-v1.0';
+const ASSETS=['./','./index.html','./manifest.json','./q1970s.js','./q1980s.js','./q1990s.js','./q2000s.js','./art1.jpg','./art2.jpg','./art3.jpg','./art4.jpg','./art5.jpg'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>Promise.all(ASSETS.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.map(k=>k!==CACHE_NAME?caches.delete(k):null))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.location.origin))return;e.respondWith(fetch(e.request).then(r=>{if(r&&r.status===200){const cl=r.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,cl));}return r;}).catch(()=>caches.match(e.request).then(c=>{if(c)return c;const acc=e.request.headers.get('accept')||'';if(acc.includes('text/html'))return caches.match('./index.html');})));});
