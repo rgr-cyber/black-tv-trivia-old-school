@@ -1,4 +1,4 @@
-const CACHE_NAME='btv-oldschool-v1.3';
+const CACHE_NAME='btv-oldschool-v1.4';
 const ASSETS=['./','./index.html','./manifest.json','./q1970s.js','./q1980s.js','./q1990s.js','./q2000s.js','./art1.jpg','./art2.jpg','./art3.jpg','./art4.jpg','./art5.jpg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>Promise.all(ASSETS.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.map(k=>k!==CACHE_NAME?caches.delete(k):null))).then(()=>self.clients.claim()));});
